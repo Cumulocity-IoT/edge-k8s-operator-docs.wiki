@@ -115,10 +115,10 @@ Field | Required | Type | Default | Description
 ----- | -------- | ---- | ------- | -----------
 host | No | String | The Operator deploys a MongoDB server. | Hostname/connection string to connect to an externally hosted MongoDB server.
 credentialsSecretName | No | String |  | Name of the Kubernetes Secret containing the credentials and sharded key to connect to an externally hosted MongoDB server. See [MongoDB Credentials Secret](#mongodb-credentials-secret) for details. <p>**Note:** The Operator fetches this secret from the namespace with the name of the Edge CR. Create this secret before deploying or updating the Edge.
-mongosResources | No | Structure | Defaults to CPU Limit: 4000m, Memory Limit: 6G, CPU Requests: 1000m, Memory Requests: 1G | Specify resource limits for the mongos container. See [Resource Limits Spec](#resource-limits-spec) for details.
-configSvrResources | No | Structure | Defaults to CPU Limit: 4000m, Memory Limit: 6G, CPU Requests: 1000m, Memory Requests: 1G | Specify resource limits for the config server container. See [Resource Limits Spec](#resource-limits-spec) for details.
-shardSvrResources | No | Structure | Defaults to CPU Limit: 4000m, Memory Limit: 6G, CPU Requests: 1000m, Memory Requests: 1G | Specify resource limits for the shard server container. See [Resource Limits Spec](#resource-limits-spec) for details.
-arbiterResources | No | Structure | Defaults to CPU Limit: 4000m, Memory Limit: 6G, CPU Requests: 1000m, Memory Requests: 1G | Limits the Specify resource limits for the arbiter container. See [Resource Limits Spec](#resource-limits-spec) for details.
+mongosResources | No | Structure | Defaults to CPU Limit: 500m, Memory Limit: 1G, CPU Requests: 100m, Memory Requests: 100M | Specify resource limits for the mongos container. See [Resource Limits Spec](#resource-limits-spec) for details.
+configSvrResources | No | Structure | Defaults to CPU Limit: 2, Memory Limit: 1G, CPU Requests: 100m, Memory Requests: 100M | Specify resource limits for the config server container. See [Resource Limits Spec](#resource-limits-spec) for details.
+shardSvrResources | No | Structure | Defaults to CPU Limit: 2, Memory Limit: 1G, CPU Requests: 100m, Memory Requests: 100M | Specify resource limits for the shard server container. See [Resource Limits Spec](#resource-limits-spec) for details.
+arbiterResources | No | Structure | Defaults to CPU Limit: 250m, Memory Limit: 250M, CPU Requests: 100m, Memory Requests: 100M | Limits the Specify resource limits for the arbiter container. See [Resource Limits Spec](#resource-limits-spec) for details.
 
 ## MongoDB Credentials Secret
 
@@ -132,7 +132,7 @@ Field | Required | Type | Default | Description
 ----- | -------- | ---- | ------- | -----------
 username | Yes | String |  | Username to connect to an externally hosted MongoDB server.
 password | Yes | String |  | Password to connect to an externally hosted MongoDB server.
-shardedKey | Yes | String |  | Sharded key to connect to an externally hosted MongoDB server.
+sharded-key | Yes | String |  | Sharded key to connect to an externally hosted MongoDB server.
 
 ## Microservices Registry
 
@@ -143,7 +143,7 @@ Field | Required | Type | Default | Description
 url | No | String | The Operator deploys a Docker registry. | URL to connect to an externally hosted Docker registry.
 credentialsSecretName | No | String |  | Name of the Kubernetes Secret containing the credentials to connect to an externally hosted Docker registry. See [Microservices registry credentials secret](#microservices-registry-credentials-secret) for details. <p>**Note:** The Operator fetches this secret from the namespace with the name of the Edge CR. Create this secret before deploying or updating the Edge.
 tlsSecretName | No | String |  | Name of the Kubernetes Secret containing the server certificate of an externally hosted Docker registry. See [Microservices Registry TLS secret](#microservices-registry-tls-secret) for details. <p>**Note:** The Operator fetches this secret from the namespace with the name of the Edge CR. Create this secret before deploying or updating the Edge.
-resources | No | Structure | Defaults to CPU Limit: 4000m, Memory Limit: 6G, CPU Requests: 1000m, Memory Requests: 1G | Specify resource limits for the Docker Registry container. See [Resource Limits Spec](#resource-limits-spec) for details.
+resources | No | Structure | Defaults to CPU Limit: 500m, Memory Limit: 1Gi, CPU Requests: 250m, Memory Requests: 500Mi | Specify resource limits for the Docker Registry container. See [Resource Limits Spec](#resource-limits-spec) for details.
 
 ## Microservices Registry Credentials Secret
 
