@@ -107,7 +107,7 @@ Field | Required | Type | Default | Description
 name | Yes | String |  | Name of the Cumulocity application. Allowed value is streaming-analytics
 disable | No | boolean | false | Specify 'true' to, not deploy or undeploy the application. <p>**Note:** Only streaming-analytics application can be undeployed, as the rest of the applications are essential for the functioning of the Cumulocity IoT Platform.
 
-## MongoDb
+## MongoDB
 
 This field is necessary when this Edge deployment needs to be configured to use an externally hosted MongoDB server or to specify resource limits for the MongoDB server containers deployed by the Operator.
 

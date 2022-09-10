@@ -7,7 +7,7 @@ For this example assume that the Edge was deployed using the file [Sample CR](ht
 
 ### Example Configuration Change
 
-Change the `spec.domain` field to `edge.myown.iot.com` and if required update the [License Secret](#license-secret) accordingly.
+Change the `spec.domain` field to `edge.myown.iot.com` and if required update the [License Secret](04-edge-custom-resource-definition#license-secret) accordingly.
 
 ```
 ---
@@ -40,7 +40,7 @@ Save the CR file, then use `kubectl` to apply the change.
 kubectl apply -f cumulocity-iot-edge-cr-updated.yaml
 ```
 
-Post this, follow the steps in [Verify Edge deployment](#verify-edge-deployment) to verify the Edge deployment.
+Post this, follow the steps in [Verify Edge deployment](03-getting-started#verify-edge-deployment) to verify the Edge deployment.
 
 ## Version upgrade
 
@@ -85,7 +85,7 @@ Save the CR file, then use `kubectl` to apply the change.
 kubectl apply -f cumulocity-iot-edge-cr-updated.yaml
 ```
 
-Post this, follow the steps in [Verify Edge deployment](#verify-edge-deployment) to verify the Edge deployment.
+Post this, follow the steps in [Verify Edge deployment](03-getting-started#verify-edge-deployment) to verify the Edge deployment.
 
 ## Undeploy Edge
 

@@ -1,5 +1,5 @@
 
-To upgrade the Operator you need to update the local edge-repo by following the steps described in [Get Helm Charts](#get-helm-charts).
+To upgrade the Operator you need to update the local edge-repo by following the steps described in [Get Helm Charts](03-getting-started#get-helm-charts).
 
 Run this command after replacing `<EDGE-REPO-USERNAME>` and `<EDGE-REPO-PASSWORD>` with the credentials you received to deploy the Operator.
 
