@@ -1,22 +1,4 @@
 
-# Overview
-
-The Cumulocity IoT Edge Kubernetes Operator automates the deployment and management of the Cumulocity IoT Edge on Kubernetes. The Operator manages a [Custom Resource Definition (CRD)](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/crd/v1/edge.cumulocity.com_edges.yaml) to extend the Kubernetes API for Cumulocity IoT Edge.
-
-You can deploy and manage the Cumulocity IoT Edge on a Kubernetes cluster, by updating Cumulocity IoT Edge Custom Resource (CR). Instead of making changes to the deployment by hand, you specify changes in the Cumulocity IoT Edge CR file and use `kubectl apply` to apply these changes. The Operator picks up the changes and does what it needs to do to make them happen.
-
-This documentation includes examples of various [Cumulocity IoT Edge CR](https://github.com/SoftwareAG/edge-k8s-operator-docs/tree/main/samples/cr/v1/) options and possibilities you can use to deploy Edge on Kubernetes.
-
-Henceforth, Cumulocity IoT Edge will be referred to as Edge.
-
-# Architecture
-
-The Edge Kubernetes Operator has a custom controller (written in Go) that manages the lifecycle and the state of an Edge deployment. It does so by managing a CRD to extend the Kubernetes API for Edge deployment. Management and maintenance of the Edge deployment can be performed by updating the Edge CR.
-
-The Operator is deployed in the namespace specified during the installation of the Operator or by default created in the 'edge-k8s-operator-system' namespace. As part of the Edge deployment, the Operator creates multiple Kubernetes resources in various namespaces and watches them. These namespaces names are prefixed with the Edge CR name. e.g. <EDGE-CR-NAME>, <EDGE-CR-NAME>-microservices, <EDGE-CR-NAME>-logging, <EDGE-CR-NAME>-mongodb and <EDGE-CR-NAME>-microservices-registry.
-
-![operator-architecture](images/edge-k8s-operator.png)
-
 # Getting Started
 
 > **DISCLAIMER**
