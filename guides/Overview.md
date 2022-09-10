@@ -1,4 +1,3 @@
-# Overview
 
 The Cumulocity IoT Edge Kubernetes Operator automates the deployment and management of the Cumulocity IoT Edge on Kubernetes. The Operator manages a [Custom Resource Definition (CRD)](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/crd/v1/edge.cumulocity.com_edges.yaml) to extend the Kubernetes API for Cumulocity IoT Edge.
 
