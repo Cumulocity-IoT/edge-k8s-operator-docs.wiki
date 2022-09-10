@@ -157,25 +157,25 @@ Sample secret manifest files can be downloaded from [Secret manifest files](http
 > Follow the approach recommended by the Kubernetes distribution you are using to secure the secrets.
 
 * Secret for supplying the Software AG Registry (registry.c8y.io) credentials to the Cumulocity IoT Edge Operator.
-  The Operator explicitly searches for the secret named `sag-registry-credentials`, so you can't change its name. See [Software AG Registry Credentials Secret](#software-ag-registry-credentials-secret) for details.
+  The Operator explicitly searches for the secret named `sag-registry-credentials`, so you can't change its name. See [Software AG Registry Credentials Secret](04-edge-custom-resource-definition#software-ag-registry-credentials-secret) for details.
 
 * Secret for supplying the Edge license key to the Cumulocity IoT Edge Operator.
-  Name of this secret should be supplied to `spec.licenseSecretName` field of Edge CR. See [License Secret](#license-secret) for details.
+  Name of this secret should be supplied to `spec.licenseSecretName` field of Edge CR. See [License Secret](04-edge-custom-resource-definition#license-secret) for details.
 
 * Secret for supplying the TLS Key/Certificates to the Cumulocity IoT Edge Operator.This secret is optional. If not provided the Operator generates and assigns self-signed certificates.
-  Name of this secret should be supplied to `spec.tlsSecretName` field of Edge CR. See [TLS Secret](#tls-secret) for details.
+  Name of this secret should be supplied to `spec.tlsSecretName` field of Edge CR. See [TLS Secret](04-edge-custom-resource-definition#tls-secret) for details.
 
 * Secret for supplying the management/edge tenant's admin credentials to the Cumulocity IoT Edge Operator.
-  Name of this secret should be supplied to `spec.adminCredentialsSecretName` field of Edge CR. See [Admin Credentials Secret](#admin-credentials-secret) for details.
+  Name of this secret should be supplied to `spec.adminCredentialsSecretName` field of Edge CR. See [Admin Credentials Secret](04-edge-custom-resource-definition#admin-credentials-secret) for details.
 
 * Secret for supplying credentials to connect to an externally hosted MongoDB server, to the Cumulocity IoT Edge Operator. This secret is optional. Only required if you want this Edge deployment to use an externally hosted MongoDB server.
-  Name of this secret should be supplied to `mongoDb.credentialsSecretName` field of Edge CR. See [MongoDB Credentials Secret](#mongodb-credentials-secret) for details.
+  Name of this secret should be supplied to `mongoDb.credentialsSecretName` field of Edge CR. See [MongoDB Credentials Secret](04-edge-custom-resource-definition#mongodb-credentials-secret) for details.
 
 * Secret for supplying credentials to connect to an externally hosted Docker Registry (used to store Cumulocity microservice images) to the Cumulocity IoT Edge Operator. This secret is optional. Only required if you want this Edge deployment to use an externally hosted Docker Registry.
-  Name of this secret should be supplied to `microservicesRegistry.credentialsSecretName` field of Edge CR. See [Microservices registry credentials secret](#microservices-registry-credentials-secret) for details.
+  Name of this secret should be supplied to `microservicesRegistry.credentialsSecretName` field of Edge CR. See [Microservices registry credentials secret](04-edge-custom-resource-definition#microservices-registry-credentials-secret) for details.
 
 * Secret for supplying server certificate of an externally hosted Docker Registry (used to store Cumulocity microservice images) to the Cumulocity IoT Edge Operator. This secret is optional. Only required if you want this Edge deployment to use an externally hosted Docker Registry.
-  Name of this secret should be supplied to `microservicesRegistry.tlsSecretName` field of Edge CR. See [Microservices Registry TLS secret](#microservices-registry-tls-secret) for details.
+  Name of this secret should be supplied to `microservicesRegistry.tlsSecretName` field of Edge CR. See [Microservices Registry TLS secret](04-edge-custom-resource-definition#microservices-registry-tls-secret) for details.
 
 Create a manifest file with the required secrets and run this command passing the file you created.
 
@@ -188,7 +188,7 @@ kubectl apply -f <PATH-TO-FILE>/secrets.yaml
 
 ### Create Edge Custom Resource (CR)
 
-Refer to the [Edge Custom Resource Definition](#edge-custom-resource-definition) for structure of the Edge custom resource (CR) YAML file you need to create. You can edit the CR file at any time to make changes and manage the Edge deployment.
+Refer to the [Edge Custom Resource Definition](04-edge-custom-resource-definition) for structure of the Edge custom resource (CR) YAML file you need to create. You can edit the CR file at any time to make changes and manage the Edge deployment.
 
 Find below a [Sample CR](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/cr/v1/cumulocity-iot-edge-cr.yaml).
 
