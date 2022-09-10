@@ -1,7 +1,7 @@
 
-> > **DISCLAIMER**
+> **CAUTION**
 >
-> Eary access release of the Cumulocity IoT Edge Kubernetes Operator is not meant for production deployments. Software AG doesn't support upgrades of the Edge deployments done using this version of the Operator.
+> Eary access release of the Cumulocity IoT Edge Kubernetes Operator is not ready for production deployments. Software AG doesn't support upgrades of the Edge deployments done using this version of the Operator.
 
 ## System Requirements
 
@@ -148,9 +148,9 @@ Create Secrets to supply the Edge repository credentials, license, admin user cr
 
 Sample secret manifest files can be downloaded from [Secret manifest files](https://github.com/SoftwareAG/edge-k8s-operator-docs/tree/main/samples/secret)
 
-> **Note:** The Operator fetches the secrets from the namespace with the name of the Edge CR. Create these secrets before deploying or updating the Edge.
+> **INFO** The Operator fetches the secrets from the namespace with the name of the Edge CR. Create these secrets before deploying or updating the Edge.
 
-> **Caution**
+> **CAUTION**
 >
 > Kubernetes Secrets are, by default, stored unencrypted in the API server's underlying data store (etcd). Anyone with API access can retrieve or modify a Secret, and so can anyone with access to etcd. Additionally, anyone who is authorized to create a Pod in a namespace can use that access to read any Secret in that namespace; this includes indirect access such as the ability to create a Deployment.
 >
