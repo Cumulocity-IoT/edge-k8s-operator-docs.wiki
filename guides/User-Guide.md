@@ -166,7 +166,7 @@ kubectl create namespace <EDGE-CR-NAME>
 
 Create Secrets to supply the Edge repository credentials, license, admin user credentials and other details securely to the Edge Operator.
 
-Sample secret manifest files can be downloaded from [Secret manifest files](/samples/secret)
+Sample secret manifest files can be downloaded from [Secret manifest files](https://github.com/SoftwareAG/edge-k8s-operator-docs/tree/main/samples/secret)
 
 > **Note:** The Operator fetches the secrets from the namespace with the name of the Edge CR. Create these secrets before deploying or updating the Edge.
 
