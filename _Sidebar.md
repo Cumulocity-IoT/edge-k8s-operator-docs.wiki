@@ -1,5 +1,5 @@
 # Cumulocity IoT Edge Kubernetes Operator
-* **[Overview](/guides/user-guide#overview)**
+* **[Overview](guides/user-guide#overview)**
 * **[Architecture](/guides/user-guide#architecture)**
 * **[Getting Started](/guides/user-guide#getting-started)**
 	* **[System Requirements](/guides/user-guide#system-requirements)**
