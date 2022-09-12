@@ -96,7 +96,7 @@ Microservices spec allows to specify resources to allocate to a Cumulocity micro
 Field | Required | Type | Default | Description
 ----- | -------- | ---- | ------- | -----------
 name | Yes | String |  | Name of the Cumulocity microservice. Allowed values are apama-ctrl, smartrule, ssl-management-server, device-simulator and opcua-mgmt-service
-disable | No | boolean | false | Specify 'true' to, not deploy or undeploy the microservice. <p>**Note:** Only device-simulator and opcua-mgmt-service services can be undeployed, as the rest of the services are essential for the functioning of the Cumulocity IoT Platform.
+disable | No | boolean | false | Specify 'true' to, not deploy or undeploy the microservice. <p>**Note:** You can configure to not deploy or undeploy (if already deployed) the device-simulator and opcua-mgmt-service services only, as the rest of the services are essential for the functioning of the Cumulocity IoT Platform.
 resources | No | Structure | | Specify resource limits for the microservice container. See [Resource Limits Spec](#resource-limits-spec) for details.
 
 ## Applications
@@ -105,7 +105,7 @@ Applications spec allows to specify the applications to skip deploying. For exam
 Field | Required | Type | Default | Description
 ----- | -------- | ---- | ------- | -----------
 name | Yes | String |  | Name of the Cumulocity application. Allowed value is streaming-analytics
-disable | No | boolean | false | Specify 'true' to, not deploy or undeploy the application. <p>**Note:** Only streaming-analytics application can be undeployed, as the rest of the applications are essential for the functioning of the Cumulocity IoT Platform.
+disable | No | boolean | false | Specify 'true' to, not deploy or undeploy the application. <p>**Note:** You can configure to not deploy or undeploy (if already deployed) the streaming-analytics application only, as the rest of the applications are essential for the functioning of the Cumulocity IoT Platform.
 
 ## MongoDB
 
@@ -113,7 +113,8 @@ This field is necessary when this Edge deployment needs to be configured to use 
 
 Field | Required | Type | Default | Description
 ----- | -------- | ---- | ------- | -----------
-host | No | String | The Operator deploys a MongoDB server. | Hostname/connection string to connect to an externally hosted MongoDB server.
+host | No | String | The Operator deploys a MongoDB server. | Hostname to reach an externally hosted MongoDB server.
+connectionString | No | String | | Connection string of an externally hosted MongoDB server.
 credentialsSecretName | No | String |  | Name of the Kubernetes Secret containing the credentials and sharded key to connect to an externally hosted MongoDB server. See [MongoDB Credentials Secret](#mongodb-credentials-secret) for details. <p>**Note:** The Operator fetches this secret from the namespace with the name of the Edge CR. Create this secret before deploying or updating the Edge.
 mongosResources | No | Structure | Defaults to CPU Limit: 500m, Memory Limit: 1G, CPU Requests: 100m, Memory Requests: 100M | Specify resource limits for the mongos container. See [Resource Limits Spec](#resource-limits-spec) for details.
 configSvrResources | No | Structure | Defaults to CPU Limit: 2, Memory Limit: 1G, CPU Requests: 100m, Memory Requests: 100M | Specify resource limits for the config server container. See [Resource Limits Spec](#resource-limits-spec) for details.
@@ -132,7 +133,7 @@ Field | Required | Type | Default | Description
 ----- | -------- | ---- | ------- | -----------
 username | Yes | String |  | Username to connect to an externally hosted MongoDB server.
 password | Yes | String |  | Password to connect to an externally hosted MongoDB server.
-sharded-key | Yes | String |  | Sharded key to connect to an externally hosted MongoDB server.
+shardedKey | Yes | String |  | Sharded key to connect to an externally hosted MongoDB server.
 
 ## Microservices Registry
 
