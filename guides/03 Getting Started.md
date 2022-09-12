@@ -39,7 +39,7 @@ For installing the Operator, you need a license key and credentials to access th
 
 ### Get Helm Charts
 
-Run this command after replacing `<EDGE-REPO-USERNAME>` and `<EDGE-REPO-PASSWORD>` with the Edge repository credentials you received, to add the Operator Helm charts repository to your helm and fetch the charts.
+Run this command after replacing `<EDGE_REPO_USERNAME>` and `<EDGE_REPO_PASSWORD>` with the Edge repository credentials you received, to add the Operator Helm charts repository to your helm and fetch the charts.
 
 ```bash
 #
@@ -47,11 +47,11 @@ Run this command after replacing `<EDGE-REPO-USERNAME>` and `<EDGE-REPO-PASSWORD
 #
 
 # Replace <USERNAME> and <PASSWORD> with the credentials you received
-EDGE-REPO-USERNAME=<USERNAME>
-EDGE-REPO-PASSWORD=<PASSWORD>
+EDGE_REPO_USERNAME=<USERNAME>
+EDGE_REPO_PASSWORD=<PASSWORD>
 
 # This adds edge chart repository to your helm
-helm repo add edge-repo https://registry.c8y.io/chartrepo/edge --username ${EDGE-REPO-USERNAME} --password ${EDGE-REPO-PASSWORD}>
+helm repo add edge_repo https://registry.c8y.io/chartrepo/edge --username ${EDGE_REPO_USERNAME} --password ${EDGE_REPO_PASSWORD}
 
 # This fetches all the Helm charts available in the repo.
 helm repo update
@@ -59,7 +59,7 @@ helm repo update
 
 ### Deploy Edge Kubernetes Operator
 
-Run this command after replacing `<EDGE-REPO-USERNAME>` and `<EDGE-REPO-PASSWORD>` with the credentials you received to deploy the Operator.
+Run this command after replacing `<EDGE_REPO_USERNAME>` and `<EDGE_REPO_PASSWORD>` with the credentials you received to deploy the Operator.
 
 By default, the Operator is deployed in `edge-k8s-operator-system` namespace. However, you can override by providing the `--namespace` and `--create-namespace` _(to create namespace if not present)_ options to the command.
 
@@ -69,15 +69,15 @@ By default, the Operator is deployed in `edge-k8s-operator-system` namespace. Ho
 #
 
 # Replace <USERNAME> and <PASSWORD> with the credentials you received
-EDGE-REPO-USERNAME=<USERNAME>
-EDGE-REPO-PASSWORD=<PASSWORD>
+EDGE_REPO_USERNAME=<USERNAME>
+EDGE_REPO_PASSWORD=<PASSWORD>
 
 # Resolves the latest version of the Operator
-EDGE-OPERATOR-VERSION=$(helm search repo edge-repo -o json | jq -r '.[] | select(.name | contains("edge-operator")).version')
+EDGE_OPERATOR_VERSION=$(helm search repo edge_repo -o json | jq -r '.[] | select(.name | contains("edge-operator")).version')
 
 # Deploys the Operator
 # Pass --namespace and --create-namespace options to deploy in a specific namespace
-helm install edge-k8s-operator edge-repo/edge-operator --version ${EDGE_VERSION} --set "imageCredentials.username=${EDGE-REPO-USERNAME}" --set "imageCredentials.password=${EDGE-REPO-PASSWORD}"
+helm install edge-k8s-operator edge_repo/edge-operator --version ${EDGE_OPERATOR_VERSION} --set "imageCredentials.username=${EDGE_REPO_USERNAME}" --set "imageCredentials.password=${EDGE_REPO_PASSWORD}"
 ```
 
 > **INFO**
@@ -162,11 +162,11 @@ Sample secret manifest files can be downloaded from [Secret manifest files](http
 * Secret for supplying the Edge license key to the Cumulocity IoT Edge Operator.
   Name of this secret should be supplied to `spec.licenseSecretName` field of Edge CR. See [License Secret](04-edge-custom-resource-definition#license-secret) for details.
 
-* Secret for supplying the TLS Key/Certificates to the Cumulocity IoT Edge Operator.This secret is optional. If not provided the Operator generates and assigns self-signed certificates.
-  Name of this secret should be supplied to `spec.tlsSecretName` field of Edge CR. See [TLS Secret](04-edge-custom-resource-definition#tls-secret) for details.
-
 * Secret for supplying the management/edge tenant's admin credentials to the Cumulocity IoT Edge Operator.
   Name of this secret should be supplied to `spec.adminCredentialsSecretName` field of Edge CR. See [Admin Credentials Secret](04-edge-custom-resource-definition#admin-credentials-secret) for details.
+
+* Secret for supplying the TLS Key/Certificates to the Cumulocity IoT Edge Operator.This secret is optional. If not provided the Operator generates and assigns self-signed certificates.
+  Name of this secret should be supplied to `spec.tlsSecretName` field of Edge CR. See [TLS Secret](04-edge-custom-resource-definition#tls-secret) for details.
 
 * Secret for supplying credentials to connect to an externally hosted MongoDB server, to the Cumulocity IoT Edge Operator. This secret is optional. Only required if you want this Edge deployment to use an externally hosted MongoDB server.
   Name of this secret should be supplied to `mongoDb.credentialsSecretName` field of Edge CR. See [MongoDB Credentials Secret](04-edge-custom-resource-definition#mongodb-credentials-secret) for details.
