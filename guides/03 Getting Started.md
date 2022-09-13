@@ -94,6 +94,7 @@ To use the Edge Kubernetes Operator to deploy Cumulocity IoT Edge, create an Edg
 Before deploying the Cumulocity IoT Edge, you must [Install Operator](#install-operator) on your Kubernetes cluster using Helm.
 
 ### Configure Kubernetes with private registry
+
 For hosting microservices, the Cumulocity IoT Core Platform needs a Docker registry to store and deliver the microservice images to Kubernetes cluster. Hence, the Kubernetes cluster in which you plan to deploy the Edge needs to be configured to connect to this registry (even for the externally hosted Docker registry scenario).
 
 Upon startup, K3s checks to see if a `registries.yaml` file exists at `/etc/rancher/k3s/` and instruct containerd to use any registries defined in the file. You need to create a `registries.yaml` file with the registry details, and it needs to be **created as root** on the node that uses the registry.
@@ -305,7 +306,7 @@ kube-system                                 svclb-cumulocity-iot-edge-mqtt-d7d0a
 cumulocity-iot-edge-microservices           ssl-management-server-scope-management-deployment-7dbdb979zr8dq   1/1     Running     0             12m
 ```
 
-## Connect to Edge
+## Accessing Edge
 
 To connect to Edge, you need to find the IP address on which Ingress is running. Use `kubectl get ingress cumulocity-iot-edge-ingress -n cumulocity-iot-edge` (replacing the cumulocity-iot-edge with the Edge CR name you used) to get the details of the Ingress you created.
 
@@ -315,7 +316,7 @@ cumulocity-iot-edge   cumulocity-iot-edge-ingress   <none>   *       X.X.X.X **R
 ```
 In this case, you can access Cumulocity IoT Edge on `X.X.X.X` address.
 
-### Configuring the access through domain name
+### Configuring access through domain name
 
 The Cumulocity IoT Edge is accessible using the domain name configured as part of the deployment in the Edge CR. In the [Sample CR](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/cr/v1/cumulocity-iot-edge-cr.yaml), we used `myown.iot.com`.
 

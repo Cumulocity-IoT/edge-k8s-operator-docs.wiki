@@ -12,6 +12,7 @@
         * **[Deploy Edge Kubernetes Operator](03-getting-started#deploy-edge-kubernetes-operator)**
     * **[Install Edge](03-getting-started#install-edge)**
         * **[Requirements](03-getting-started#requirements)**
+        * **[Configure Kubernetes with private registry](03-getting-started#configure-kubernetes-with-private-registry)  
         * **[Domain Name System (DNS) setup](03-getting-started#domain-name-system-dns-setup)**
         * **[Label Kubernetes node](03-getting-started#label-kubernetes-node)**
         * **[Prepare namespace](03-getting-started#prepare-namespace)**
@@ -19,9 +20,12 @@
             * **[Create Secrets](03-getting-started#create-secrets)**
         * **[Create Edge Custom Resource (CR)](03-getting-started#create-edge-custom-resource-cr)**
         * **[Deploy Edge](03-getting-started#deploy-edge)**
-        * **[Create Services and Ingress routes](03-getting-started#create-services-and-ingress-routes)**
+        * **[Create Services](03-getting-started#create-services)**
+        * **[Create Ingress routes](03-getting-started#create-ingress-routes)**
         * **[Verify Edge deployment](03-getting-started#verify-edge-deployment)**
-    * **[Connect to Edge](03-getting-started#connect-to-edge)**
+    * **[Accessing Edge](03-getting-started#accessing-edge)**
+        * **[Configuring access through domain name](03-getting-started#configuring-access-through-domain-name)**
+        * **[Accessing through domain name](03-getting-started#accessing-through-domain-name)**
     * **[Accessing logs](03-getting-started#accessing-logs)**
     * **[Troubleshooting](03-getting-started#troubleshooting)**
 * **[Edge Custom Resource Definition](04-edge-custom-resource-definition)**
