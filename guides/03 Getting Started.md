@@ -256,18 +256,18 @@ Kubernetes Service is an abstract way to expose an application running on a set 
 
 Sample Service definitions are available in [Service definitions](https://github.com/SoftwareAG/edge-k8s-operator-docs/tree/main/samples/service)
 
-For example, you can create services in [cumulocity-iot-edge-service-HTTP.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/service/cumulocity-iot-edge-service-HTTP.yaml) and [cumulocity-iot-edge-service-MQTT.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/service/cumulocity-iot-edge-service-MQTT.yaml) files with
+For example, you can create services in [cumulocity-iot-edge-service-http.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/service/cumulocity-iot-edge-service-http.yaml) and [cumulocity-iot-edge-service-mqtt.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/service/cumulocity-iot-edge-service-mqtt.yaml) files with
 
 ```bash
-kubectl apply -f cumulocity-iot-edge-service-HTTP.yaml
-kubectl apply -f cumulocity-iot-edge-service-MQTT.yaml
+kubectl apply -f cumulocity-iot-edge-service-http.yaml
+kubectl apply -f cumulocity-iot-edge-service-mqtt.yaml
 ```
 
 ### Create Ingress routes
 
 Kubernetes Ingress is an API object that manages external access to the services in a cluster, typically HTTP. In the case of Edge, you need to create an Ingress object for the `http-service` you created in the previous step.
 
-You must have an Ingress controller to satisfy an Ingress. Only creating an Ingress resource has no effect. K3s and K3d installations by default deploy [Traefik](https://traefik.io/) ingress controller is deployed by default when starting the server in K3s and K3d installations. 
+You must have an Ingress controller to satisfy an Ingress. Only creating an Ingress resource has no effect. K3s and K3d installations by default deploy [Traefik](https://doc.traefik.io/traefik/providers/kubernetes-ingress/) ingress controller is deployed by default when starting the server in K3s and K3d installations. 
 
 For example, yu can create Ingress in [cumulocity-iot-edge-ingress-traefik.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/ingress/cumulocity-iot-edge-ingress-traefik.yaml), a sample Ingress definition for Edge using Traefik with,
 
@@ -277,7 +277,7 @@ kubectl apply -f cumulocity-iot-edge-ingress-traefik.yaml
 
 ### Verify Edge deployment
 
-Use `kubectl get pods --all-namespaces` to check the pods to confirm the status. This step may take time as the pods provision resources, initialize, and are ready. Please wait for the pods in the `cumulocity-iot-edge*` namespace to switch to the Running state before you continue. May take several minutes for the pods in the  `cumulocity-iot-edge-microservices` namespace to appear and switch to the Running state. 
+Use `kubectl get pods --all-namespaces` to check the pods to confirm the status. It may take several minutes for the pods to provision resources, initialize, and start running. Please wait for the pods in the `cumulocity-iot-edge*` namespaces to switch to the Running state before you continue.
 
 ```
 NAMESPACE                                   NAME                                                              READY   STATUS      RESTARTS      AGE
@@ -314,6 +314,7 @@ To connect to Edge, you need to find the IP address on which Ingress is running.
 NAMESPACE             NAME                          CLASS    HOSTS   ADDRESS              PORTS   AGE
 cumulocity-iot-edge   cumulocity-iot-edge-ingress   <none>   *       X.X.X.X **REDACTED   80      16s
 ```
+
 In this case, you can access Cumulocity IoT Edge on `X.X.X.X` address.
 
 ### Configuring access through domain name
@@ -334,6 +335,10 @@ There are two ways to configure the accessibility with the domain names
 Enter the URL `https://myown.iot.com` in the browser.
 
 The Edge login screen appears. Log in with your credentials provided during the installation in [admin-credentials-secret.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/secret/admin-credentials-secret.yaml).
+
+> **INFO**
+> 
+> Please refer to [Device integration using MQTT](https://cumulocity.com/guides/10.14.0/device-sdk/mqtt/) for connecting your devices over MQTT.
 
 ## Accessing logs
 
