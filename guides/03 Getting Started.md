@@ -279,6 +279,7 @@ kubectl apply -f cumulocity-iot-edge-ingress-traefik.yaml
 
 Use `kubectl get pods --all-namespaces` to check the pods to confirm the status. It may take several minutes for the pods to provision resources, initialize, and start running. Please wait for the pods in the `cumulocity-iot-edge*` namespaces to switch to the Running state before you continue.
 
+**Sample output:**
 ```
 NAMESPACE                                   NAME                                                              READY   STATUS      RESTARTS      AGE
 kube-system                                 helm-install-traefik-crd-p2h5r                                    0/1     Completed   0             48m
