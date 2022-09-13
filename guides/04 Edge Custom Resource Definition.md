@@ -1,5 +1,5 @@
 
-Edge deployment settings are in the Edge Custom Resource (CR) YAML file. You can edit this file to make changes to your Edge deployment.
+The Edge Custom Resource (CR) YAML file has Edge deployment settings. You can edit this file to make changes to your Edge deployment.
 
 The [Custom Resource Definition (CRD)](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/crd/v1/edge.cumulocity.com_edges.yaml) specifies the CR the Operator uses to manage Edge.
 
@@ -27,8 +27,8 @@ domain | Yes | String |  | A fully qualified domain name. <p>For example, “myo
 tlsSecretName| No | String | The Operator generates and assigns self-signed certificates. | Name of the Kubernetes Secret containing the TLS key and certificates for the name specified in the `spec.domain` field. See [TLS Secret](#tls-secret) for details. <p>**Note:** The Operator fetches this secret from the namespace with the name of the Edge CR. Create this secret before deploying or updating the Edge.
 adminCredentialsSecretName| Yes | String |  | Name of the Kubernetes Secret containing the management/edge tenant's admin credentials. See [Admin Credentials Secret](#admin-credentials-secret) for details. <p>**Note:** The Operator fetches this secret from the namespace with the name of the Edge CR. Create this secret before deploying or updating the Edge.
 core | Yes | Structure |  | Cumulocity IoT platform configurations. See [Cumulocity IoT Core configurations](#cumulocity-iot-core-configurations) for details.
-microservices. | No | Array of Structure | The Operator deploys all the default Cumulocity microservices, which include the Apama, Smart Rules, SSL Management Server, Device Simulator and OPCUA Management Server microservices. |  Specify resources to allocate to a Cumulocity microservice and also to skip deploying the Device Simulator and/or OPCUA Management Server. See [Microservices](#microservices) for details.
-applications | No | Array of Structure | The Operator deploys all default applications, which include the Administration, Cockpit, Device Management and Apama Streaming Analytics applications. | Specify the applications to skip deploying. For example, Apama Streaming Analytics application.  See [Applications](#applications) for details.
+microservices. | No | Array of Structure | The Operator deploys all the default Cumulocity microservices, which include the Apama, Smart Rules, SSL Management Server, Device Simulator and OPCUA Management Server microservices. |  Specify resources to allocate to a Cumulocity microservice and skip deploying the Device Simulator and/or OPCUA Management Server. See [Microservices](#microservices) for details.
+applications | No | Array of Structure | The Operator deploys all default applications, which include the Administration, Cockpit, Device Management and Apama Streaming Analytics applications. | Specify the applications to skip deploying. For example, Apama Streaming Analytics application. See [Applications](#applications) for details.
 mongoDb | No | Structure | The Operator deploys a MongoDB server. |  See [MongoDB](#mongodb) for details.
 microservicesRegistry | No | Structure | The Operator deploys a Docker registry (used to store Cumulocity microservice images). | See [Microservices Registry](#microservices-registry) for details.
 
@@ -73,7 +73,7 @@ email | Yes | String |  | admin user's email id.
 
 ## Cumulocity IoT Core configurations
 
-Core spec specifies the fields to configure Cumulocity IoT Core node and its resource limits.
+The core spec specifies the fields for configuring the Cumulocity IoT Core node and its resource limits.
 
 Field | Required | Type | Default | Description
 ----- | -------- | ---- | ------- | -----------
@@ -91,21 +91,21 @@ edgeTenantAllowedIPBlocks | No | Array of String | Defaults to allow all | Speci
 
 ## Microservices
 
-Microservices spec allows to specify resources to allocate to a Cumulocity microservice and also to skip deploying the Device Simulator and/or OPCUA Management Server. If not specified, the Operator deploys all the default Cumulocity microservices, which include the Apama, Smart Rules, SSL Management Server, Device Simulator and OPCUA Management Server microservices.
+Microservices spec allows specifying resources to allocate to a Cumulocity microservice and skip deploying the Device Simulator and/or OPCUA Management Server. If not specified, the Operator deploys all the default Cumulocity microservices, which include the Apama, Smart Rules, SSL Management Server, Device Simulator and OPCUA Management Server microservices.
 
 Field | Required | Type | Default | Description
 ----- | -------- | ---- | ------- | -----------
 name | Yes | String |  | Name of the Cumulocity microservice. Allowed values are apama-ctrl, smartrule, ssl-management-server, device-simulator and opcua-mgmt-service
-disable | No | boolean | false | Specify 'true' to, not deploy or undeploy the microservice. <p>**Note:** You can configure to not deploy or undeploy (if already deployed) the device-simulator and opcua-mgmt-service services only, as the rest of the services are essential for the functioning of the Cumulocity IoT Platform.
+disable | No | boolean | false | Specify 'true' to not deploy or undeploy the microservice. <p>**Note:** You can configure to not deploy or undeploy (if already deployed) the device-simulator and opcua-mgmt-service services only, as the rest of the services are essential for the functioning of the Cumulocity IoT Platform.
 resources | No | Structure | | Specify resource limits for the microservice container. See [Resource Limits Spec](#resource-limits-spec) for details.
 
 ## Applications
-Applications spec allows to specify the applications to skip deploying. For example, Apama Streaming Analytics application. If not specified, the Operator deploys all default applications, which include the Administration, Cockpit, Device Management and Apama Streaming Analytics applications.
+Applications spec allows specifying the applications to skip deploying. For example, Apama Streaming Analytics application. If not specified, the Operator deploys all default applications, which include the Administration, Cockpit, Device Management and Apama Streaming Analytics applications.
 
 Field | Required | Type | Default | Description
 ----- | -------- | ---- | ------- | -----------
 name | Yes | String |  | Name of the Cumulocity application. Allowed value is streaming-analytics
-disable | No | boolean | false | Specify 'true' to, not deploy or undeploy the application. <p>**Note:** You can configure to not deploy or undeploy (if already deployed) the streaming-analytics application only, as the rest of the applications are essential for the functioning of the Cumulocity IoT Platform.
+disable | No | boolean | false | Specify 'true' to not deploy or undeploy the application. <p>**Note:** You can configure to not deploy or undeploy (if already deployed) the streaming-analytics application only, as the rest of the applications are essential for the functioning of the Cumulocity IoT Platform.
 
 ## MongoDB
 
@@ -114,7 +114,7 @@ This field is necessary when this Edge deployment needs to be configured to use 
 Field | Required | Type | Default | Description
 ----- | -------- | ---- | ------- | -----------
 mongosHost | No | String | The Operator deploys a MongoDB server. | Hostname to reach an externally hosted Mongos server.
-connectionString | No | String | | Connection string of an externally hosted MongoDB shards.
+connectionString | No | String | | Connection string of externally hosted MongoDB shards.
 credentialsSecretName | No | String |  | Name of the Kubernetes Secret containing the credentials and sharded key to connect to an externally hosted MongoDB server. See [MongoDB Credentials Secret](#mongodb-credentials-secret) for details. <p>**Note:** The Operator fetches this secret from the namespace with the name of the Edge CR. Create this secret before deploying or updating the Edge.
 mongosResources | No | Structure | Defaults to CPU Limit: 500m, Memory Limit: 1G, CPU Requests: 100m, Memory Requests: 100M | Specify resource limits for the mongos container. See [Resource Limits Spec](#resource-limits-spec) for details.
 configSvrResources | No | Structure | Defaults to CPU Limit: 2, Memory Limit: 1G, CPU Requests: 100m, Memory Requests: 100M | Specify resource limits for the config server container. See [Resource Limits Spec](#resource-limits-spec) for details.
@@ -194,4 +194,3 @@ Field | Required | Type | Default | Description
 ----- | -------- | ---- | ------- | -----------
 username | Yes | String |  | Edge Repo username you received.
 password | Yes | String |  | Edge Repo password you received.
-

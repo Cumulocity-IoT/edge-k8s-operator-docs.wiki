@@ -3,7 +3,7 @@
 
 The Edge Kubernetes Operator makes it easier for you to use Edge on Kubernetes. Instead of making changes to the Edge deployment by hand, you specify changes in the Edge CR file, then use `kubectl apply` to apply these changes. The Operator picks up on the changes and does what it needs to do in order to make them happen.
 
-For this example assume that the Edge was deployed using the file [Sample CR](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/cr/v1/cumulocity-iot-edge-cr.yaml).
+For this example, assume that the Edge is deployed using the file [Sample CR](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/cr/v1/cumulocity-iot-edge-cr.yaml).
 
 ### Example Configuration Change
 
@@ -44,11 +44,11 @@ Post this, follow the steps in [Verify Edge deployment](03-getting-started#verif
 
 ## Version upgrade
 
-The Operator follows the recreate update strategy to upgrade of the Edge deployment.
+The Operator follows the recreate update strategy to upgrade the Edge deployment.
 
-The recreate update strategy is an all-or-nothing process that updates all aspects of the system at once with a brief downtime period. The Operator selects all outdated Pods and deactivates them at once. Once all old Pods are deactivated, the Operator creates updated Pods for the entire system. Edge is inoperable starting at the old Pod’s deactivation and ending once the final updated Pod is created.
+The recreate update strategy is an all-or-nothing process that updates all aspects of the system at once with a brief downtime period. The Operator selects all outdated Pods and deactivates them at once. Once all old Pods are deactivated, the Operator creates updated Pods for the entire system. Edge is inoperable, starting at the old Pod’s deactivation and ending once the final updated Pod is created.
 
-For this example assume that cluster is deployed using the file [Sample CR](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/cr/v1/cumulocity-iot-edge-cr.yaml).
+For this example, assume that Edge is deployed using the file [Sample CR](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/cr/v1/cumulocity-iot-edge-cr.yaml).
 
 ### Start the Upgrade
 
@@ -89,7 +89,7 @@ Post this, follow the steps in [Verify Edge deployment](03-getting-started#verif
 
 ## Undeploy Edge
 
-You can undeploy Edge either by using the Edge CR file, or by deleting the cluster directly as you usually would.
+You can undeploy Edge either by using the Edge CR file.
 
 Use `kubectl delete` to delete the Edge deployment using its CR file.
 
@@ -98,4 +98,3 @@ For example, you can undeploy `cumulocity-iot-edge` by executing this command.
 ```bash
 kubectl delete -f cumulocity-iot-edge-cr.yaml
 ```
-

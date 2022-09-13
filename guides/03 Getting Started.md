@@ -35,15 +35,15 @@ A Helm chart is provided for installing the Edge Kubernetes Operator. To begin, 
 
 ### Requirements
 
-For installing the Operator, you need a license key and credentials to access the Cumulocity IoT Edge repository. Please contact Andrej Schreiner (email: Andrej.Schreiner@softwareag.com), Product Manager, to get the necessary details.
+For installing the Operator, you need a license key and credentials to access the Cumulocity IoT Edge repository. Please contact Andrej Schreiner (email: Andrej.Schreiner@softwareag.com), the Product Manager, to get the necessary details.
 
 ### Get Helm Charts
 
-Run this command after replacing `<EDGE_REPO_USERNAME>` and `<EDGE_REPO_PASSWORD>` with the Edge repository credentials you received, to add the Operator Helm charts repository to your helm and fetch the charts.
+Run this command after replacing `<EDGE_REPO_USERNAME>` and `<EDGE_REPO_PASSWORD>` with the Edge repository credentials you received to add the Operator Helm charts repository to your Helm and fetch the charts.
 
 ```bash
 #
-# Add the Operator Helm charts repository to your helm.
+# Add the Operator Helm charts repository to your Helm.
 #
 
 # Replace <USERNAME> and <PASSWORD> with the credentials you received
@@ -97,7 +97,7 @@ Before deploying the Cumulocity IoT Edge, you must [Install Operator](#install-o
 
 For hosting microservices, the Cumulocity IoT Core Platform needs a Docker registry to store and deliver the microservice images to Kubernetes cluster. Hence, the Kubernetes cluster in which you plan to deploy the Edge needs to be configured to connect to this registry (even for the externally hosted Docker registry scenario).
 
-Upon startup, K3s checks to see if a `registries.yaml` file exists at `/etc/rancher/k3s/` and instruct containerd to use any registries defined in the file. You need to create a `registries.yaml` file with the registry details, and it needs to be **created as root** on the node that uses the registry.
+Upon startup, K3s checks to see if a `registries.yaml` file exists at `/etc/rancher/k3s/` and instructs containerd to use any registries defined in the file. You need to create a `registries.yaml` file with the registry details, and it needs to be **created as root** on the node that uses the registry.
 
 For connecting to the registry installed by the Operator, you can use [registries.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/registry/registries.yaml). Replace `cumulocity-iot-edge` in the file with the Edge CR name you plan to deploy.
 
@@ -107,11 +107,11 @@ For connecting to the registry installed by the Operator, you can use [registrie
 
 ### Domain Name System (DNS) setup
 
-Kubernetes doesn't use CoreDNS server to resolve hostnames, rather it uses DNS servers listed in the `/etc/resolv.conf` of the Operating System. As the Cumulocity IoT Core Platform needs DNS to resolve the microservices registry (Docker registry) host, you need to update `/etc/resolv.conf` file to add the IP address of the CoreDNS server to the top of the nameserver list.
+Kubernetes doesn't use CoreDNS server to resolve hostnames, rather, it uses DNS servers listed in the `/etc/resolv.conf` of the Operating System. As the Cumulocity IoT Core Platform needs DNS to resolve the microservices registry (Docker registry) host, you need to update `/etc/resolv.conf` file to add the IP address of the CoreDNS server to the top of the nameserver list.
 
 Add `nameserver <IP address of CoreDNS>` to `/etc/resolv.conf` file.
 
-If you are using Ubuntu 18.04 or later, the resolv.conf file is actually a symbolic link managed by Resolve daemon. In this case, you need to disable ResolveD before updating the file.
+If you are using Ubuntu 18.04 or later, the resolv.conf file is a symbolic link managed by the Resolve daemon. In this case, you need to disable ResolveD before updating the file.
 
 ```bash
 # Stop ResolveD service
@@ -129,7 +129,7 @@ echo "nameserver 8.8.8.8" >> /etc/resolv.conf
 
 ### Label Kubernetes node
 
-Cumulocity IoT Core deployment needs kubernetes node to be labeled correctly. Node needs to have the label `nodetype=core`
+Cumulocity IoT Core deployment needs kubernetes node to be labelled correctly. The node needs to have the label `nodetype=core`
 
 Run this command to label the first node (in case your cluster has multiple nodes) returned by the 'get nodes' command.
 
@@ -156,7 +156,7 @@ kubectl create namespace <EDGE-CR-NAME>
 
 #### Create Secrets
 
-Create Secrets to supply the Edge repository credentials, license, admin user credentials and other details securely to the Edge Operator.
+Create Secrets to securely supply the Edge repository credentials, license, admin user credentials and other details to the Edge Operator.
 
 Sample secret manifest files can be downloaded from [Secret manifest files](https://github.com/SoftwareAG/edge-k8s-operator-docs/tree/main/samples/secret)
 
@@ -174,22 +174,22 @@ Sample secret manifest files can be downloaded from [Secret manifest files](http
   The Operator explicitly searches for the secret named `sag-registry-credentials`, so you can't change its name. See [Software AG Registry Credentials Secret](04-edge-custom-resource-definition#software-ag-registry-credentials-secret) for details.
 
 * Secret for supplying the Edge license key to the Cumulocity IoT Edge Operator.
-  Name of this secret should be supplied to `spec.licenseSecretName` field of Edge CR. See [License Secret](04-edge-custom-resource-definition#license-secret) for details.
+  The name of this secret should be supplied to `spec.licenseSecretName` field of Edge CR. See [License Secret](04-edge-custom-resource-definition#license-secret) for details.
 
 * Secret for supplying the management/edge tenant's admin credentials to the Cumulocity IoT Edge Operator.
-  Name of this secret should be supplied to `spec.adminCredentialsSecretName` field of Edge CR. See [Admin Credentials Secret](04-edge-custom-resource-definition#admin-credentials-secret) for details.
+  The name of this secret should be supplied to `spec.adminCredentialsSecretName` field of Edge CR. See [Admin Credentials Secret](04-edge-custom-resource-definition#admin-credentials-secret) for details.
 
 * Secret for supplying the TLS Key/Certificates to the Cumulocity IoT Edge Operator.This secret is optional. If not provided the Operator generates and assigns self-signed certificates.
-  Name of this secret should be supplied to `spec.tlsSecretName` field of Edge CR. See [TLS Secret](04-edge-custom-resource-definition#tls-secret) for details.
+  The name of this secret should be supplied to `spec.tlsSecretName` field of Edge CR. See [TLS Secret](04-edge-custom-resource-definition#tls-secret) for details.
 
 * Secret for supplying credentials to connect to an externally hosted MongoDB server, to the Cumulocity IoT Edge Operator. This secret is optional. Only required if you want this Edge deployment to use an externally hosted MongoDB server.
-  Name of this secret should be supplied to `mongoDb.credentialsSecretName` field of Edge CR. See [MongoDB Credentials Secret](04-edge-custom-resource-definition#mongodb-credentials-secret) for details.
+  The name of this secret should be supplied to `mongoDb.credentialsSecretName` field of Edge CR. See [MongoDB Credentials Secret](04-edge-custom-resource-definition#mongodb-credentials-secret) for details.
 
 * Secret for supplying credentials to connect to an externally hosted Docker Registry (used to store Cumulocity microservice images) to the Cumulocity IoT Edge Operator. This secret is optional. Only required if you want this Edge deployment to use an externally hosted Docker Registry.
-  Name of this secret should be supplied to `microservicesRegistry.credentialsSecretName` field of Edge CR. See [Microservices registry credentials secret](04-edge-custom-resource-definition#microservices-registry-credentials-secret) for details.
+  The name of this secret should be supplied to `microservicesRegistry.credentialsSecretName` field of Edge CR. See [Microservices registry credentials secret](04-edge-custom-resource-definition#microservices-registry-credentials-secret) for details.
 
 * Secret for supplying server certificate of an externally hosted Docker Registry (used to store Cumulocity microservice images) to the Cumulocity IoT Edge Operator. This secret is optional. Only required if you want this Edge deployment to use an externally hosted Docker Registry.
-  Name of this secret should be supplied to `microservicesRegistry.tlsSecretName` field of Edge CR. See [Microservices Registry TLS secret](04-edge-custom-resource-definition#microservices-registry-tls-secret) for details.
+  The name of this secret should be supplied to `microservicesRegistry.tlsSecretName` field of Edge CR. See [Microservices Registry TLS secret](04-edge-custom-resource-definition#microservices-registry-tls-secret) for details.
 
 Create a manifest file with the required secrets and run this command passing the file you created.
 
@@ -269,7 +269,7 @@ Kubernetes Ingress is an API object that manages external access to the services
 
 You must have an Ingress controller to satisfy an Ingress. Only creating an Ingress resource has no effect. K3s and K3d installations by default deploy [Traefik](https://doc.traefik.io/traefik/providers/kubernetes-ingress/) ingress controller is deployed by default when starting the server in K3s and K3d installations. 
 
-For example, yu can create Ingress in [cumulocity-iot-edge-ingress-traefik.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/ingress/cumulocity-iot-edge-ingress-traefik.yaml), a sample Ingress definition for Edge using Traefik with,
+For example, you can create Ingress in [cumulocity-iot-edge-ingress-traefik.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/ingress/cumulocity-iot-edge-ingress-traefik.yaml), a sample Ingress definition for Edge using Traefik with,
 
 ```bash
 kubectl apply -f cumulocity-iot-edge-ingress-traefik.yaml
@@ -277,7 +277,7 @@ kubectl apply -f cumulocity-iot-edge-ingress-traefik.yaml
 
 ### Verify Edge deployment
 
-Use `kubectl get pods --all-namespaces` to check the pods to confirm the status. It may take several minutes for the pods to provision resources, initialize, and start running. Please wait for the pods in the `cumulocity-iot-edge*` namespaces to switch to the Running state before you continue.
+Use `kubectl get pods --all-namespaces` to check the pods to confirm the status. It may take several minutes for the pods to provision resources, initialize, and start running. Before you continue, please wait for the pods in the `cumulocity-iot-edge*` namespaces to switch to the Running state.
 
 **Sample output:**
 ```
@@ -343,9 +343,9 @@ The Edge login screen appears. Log in with your credentials provided during the 
 
 ## Accessing logs
 
-The operator deploys and configures a Fluent Bit daemonset on the node to collect container and application logs from the node file system. Fluent Bit queries the Kubernetes API and enriches the logs with metadata about the pods (in the Edge Namespaces), and transfers both the logs and the metadata to Fluentd. Fluentd receives, filters, and transfer logs to the node's file system.
+The Operator deploys and configures a Fluent Bit daemonset on the node to collect container and application logs from the node file system. Fluent Bit queries the Kubernetes API, enriches the logs with metadata about the pods (in the Edge Namespaces), and transfers both logs and metadata to Fluentd. Fluentd receives, filters, and persists the logs in the node's file system.
 
-You can find the logs, including the ones from the Edge Operator at `/var/log/cumulocity-iot-edge/<EDGE-CR-NAME>`. Logs for the sample deployment can be found under `/var/log/cumulocity-iot-edge/cumulocity-iot-edge` folder.
+You can find the logs, including the ones from the Edge Operator, at `/var/log/cumulocity-iot-edge/<EDGE-CR-NAME>`. Logs for the sample deployment can be found under `/var/log/cumulocity-iot-edge/cumulocity-iot-edge` folder.
 
 ## Troubleshooting
 
