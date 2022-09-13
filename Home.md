@@ -12,7 +12,7 @@
         * **[Deploy Edge Kubernetes Operator](03-getting-started#deploy-edge-kubernetes-operator)**
     * **[Install Edge](03-getting-started#install-edge)**
         * **[Requirements](03-getting-started#requirements)**
-        * **[Configure Kubernetes with private registry](03-getting-started#configure-kubernetes-with-private-registry)  
+        * **[Configure Kubernetes with private registry](03-getting-started#configure-kubernetes-with-private-registry)**
         * **[Domain Name System (DNS) setup](03-getting-started#domain-name-system-dns-setup)**
         * **[Label Kubernetes node](03-getting-started#label-kubernetes-node)**
         * **[Prepare namespace](03-getting-started#prepare-namespace)**
