@@ -333,7 +333,7 @@ There are two ways to configure the accessibility with the domain names
 
 Enter the URL `https://myown.iot.com` in the browser.
 
-The Edge login screen appears. Log in with your credentials provided during the installation in [Admin Credentials Secret](04-edge-custom-resource-definition#admin-credentials-secret).
+The Edge login screen appears. Log in with your credentials provided during the installation in [admin-credentials-secret.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/secret/admin-credentials-secret.yaml).
 
 ## Accessing logs
 
