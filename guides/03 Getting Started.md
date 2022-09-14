@@ -26,7 +26,7 @@ K3d is a lightweight wrapper to run K3s in docker. K3d makes it very easy to cre
 
 ## Install Operator
 
-A Helm chart is provided for installing the Edge Kubernetes Operator. To begin, create a new **single node** Kubernetes cluster with the Kubernetes distribution of your choice, and configure kubectl to use that cluster. See the [System Requirements page](#system-requirements) for the supported Kubernetes distributions and versions.
+A Helm chart is available for installing the Edge Kubernetes Operator. To begin, create a new **single node** Kubernetes cluster with the Kubernetes distribution of your choice, and configure kubectl to use that cluster. See the [System Requirements page](#system-requirements) for the supported Kubernetes distributions and versions.
 
 
 > **INFO**
