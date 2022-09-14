@@ -61,7 +61,7 @@ helm repo update
 
 Run this command after replacing `<EDGE_REPO_USERNAME>` and `<EDGE_REPO_PASSWORD>` with the credentials you received to deploy the Operator.
 
-By default, the Operator is deployed in `edge-k8s-operator-system` namespace. However, you can override by providing the `--namespace` and `--create-namespace` _(to create namespace if not present)_ options to the command.
+By default, the Operator is deployed in `edge-k8s-operator-system` namespace. However, you can override by providing the `--namespace` and `--create-namespace` _(to create namespace if not present)_ options to the command. You can also change the Operator name in the command from `edge-k8s-operator` to a name relevant for you. 
 
 ```bash
 #
@@ -76,6 +76,7 @@ EDGE_REPO_PASSWORD=<PASSWORD>
 EDGE_OPERATOR_VERSION=$(helm search repo edge_repo -o json | jq -r '.[] | select(.name | contains("edge-operator")).version')
 
 # Deploys the Operator
+# If necessary, change the Operator name from edge-k8s-operator to a name relevant for you
 # Pass --namespace and --create-namespace options to deploy in a specific namespace
 helm install edge-k8s-operator edge_repo/edge-operator --version ${EDGE_OPERATOR_VERSION} --set "imageCredentials.username=${EDGE_REPO_USERNAME}" --set "imageCredentials.password=${EDGE_REPO_PASSWORD}"
 ```

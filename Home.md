@@ -45,10 +45,12 @@
     * **[Microservices Registry TLS Secret](04-edge-custom-resource-definition#microservices-registry-tls-secret)**
     * **[Resource Limits Spec](04-edge-custom-resource-definition#resource-limits-spec)**
     * **[Software AG Registry Credentials Secret](04-edge-custom-resource-definition#software-ag-registry-credentials-secret)**
-* **[Management](05-management)**
-    * **[Modify Edge deployment](05-management#modify-edge-deployment)**
-        * **[Example Configuration Change](05-management#example-configuration-change)**
-    * **[Version upgrade](05-management#version-upgrade)**
-        * **[Start the Upgrade](05-management#start-the-upgrade)**
-    * **[Undeploy Edge](05-management#undeploy-edge)**
-* **[Upgrade Operator](06-upgrade-operator)**
+* **[Management](05-manage-edge-deployment)**
+    * **[Modify Edge deployment](05-manage-edge-deployment#modify-edge-deployment)**
+        * **[Example Configuration Change](05-manage-edge-deployment#example-configuration-change)**
+    * **[Version upgrade](05-manage-edge-deployment#version-upgrade)**
+        * **[Start the Upgrade](05-manage-edge-deployment#start-the-upgrade)**
+    * **[Undeploy Edge](05-manage-edge-deployment#undeploy-edge)**
+* **[Manage Operator](06-manage-operator)**
+    * **[Upgrade Operator](06-manage-operator#upgrade-operator)**
+    * **[Undeploy Edge](06-manage-operator#undeploy-operator)**
