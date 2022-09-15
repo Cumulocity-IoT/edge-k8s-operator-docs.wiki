@@ -108,9 +108,15 @@ For connecting to the registry installed by the Operator, you can use [registrie
 
 ### Domain Name System (DNS) setup
 
-Kubernetes doesn't use CoreDNS server to resolve hostnames, rather, it uses DNS servers listed in the `/etc/resolv.conf` of the Operating System. As the Cumulocity IoT Core Platform needs DNS to resolve the microservices registry (Docker registry) host, you need to update `/etc/resolv.conf` file to add the IP address of the CoreDNS server to the top of the nameserver list.
+Kubernetes doesn't use its CoreDNS service to resolve hostnames, rather, it uses DNS servers listed in the `/etc/resolv.conf` of the Operating System. As the Cumulocity IoT Core Platform needs DNS to resolve the microservices registry (Docker registry) host, you need to update `/etc/resolv.conf` file to add the cluster IP address of the CoreDNS service at the top of the nameserver list.
 
-Add `nameserver <IP address of CoreDNS>` to `/etc/resolv.conf` file.
+Execute this command to find the cluster IP of the CoreDNS or kube-dns (K3s cluster) service.
+
+```bash
+kubectl get services -A   # Use the cluster IP of the CoreDNS or kube-dns service
+```
+
+Add `nameserver <cluster IP address of CoreDNS or kube-dns service>` to `/etc/resolv.conf` file.
 
 If you are using Ubuntu 18.04 or later, the resolv.conf file is a symbolic link managed by the Resolve daemon. In this case, you need to disable ResolveD before updating the file.
 
@@ -124,8 +130,9 @@ rm /etc/resolv.conf
 
 # Create a new resolv.conf
 touch /etc/resolv.conf
-echo "nameserver <IP address of CoreDNS>" >> /etc/resolv.conf
-echo "nameserver 8.8.8.8" >> /etc/resolv.conf
+
+# Use the cluster IP of the CoreDNS or kube-dns service
+echo "nameserver <cluster IP address of CoreDNS or kube-dns service>" >> /etc/resolv.conf 
 ```
 
 ### Label Kubernetes node
@@ -310,14 +317,14 @@ cumulocity-iot-edge-microservices           ssl-management-server-scope-manageme
 
 ## Accessing Edge
 
-To connect to Edge, you need to find the IP address on which Ingress is running. Use `kubectl get ingress cumulocity-iot-edge-ingress -n cumulocity-iot-edge` (replacing the cumulocity-iot-edge with the Edge CR name you used) to get the details of the Ingress you created.
+To connect to Edge, you need to find the IP address on which Ingress is running. Use `kubectl get ingress --all-namespaces` to list all Ingress controllers running in the cluster. You can connect to the Edge on the IP address of the Ingress you deployed in the [Create Ingress routes](#create-ingress-routes) step.
+
+Below is the sample output of the get ingress command.
 
 ```
 NAMESPACE             NAME                          CLASS    HOSTS   ADDRESS              PORTS   AGE
 cumulocity-iot-edge   cumulocity-iot-edge-ingress   <none>   *       X.X.X.X **REDACTED   80      16s
 ```
-
-In this case, you can access Cumulocity IoT Edge on `X.X.X.X` address.
 
 ### Configuring access through domain name
 
