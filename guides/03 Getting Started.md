@@ -7,9 +7,11 @@
 
 The Edge Kubernetes Operator deploys and manages Cumulocity IoT Edge, version 1014.0.x.
 
-The Operator is supported on the following lightweight Kubernetes distributions:
+The Operator is tested on the following lightweight Kubernetes distributions:
 * K3s version 1.21.x
 * K3d version 5.2.x
+
+Ideally, the Operator should work on any Cloud Native Computing Foundation (CNCF) certified Kubernetes distribution.
 
 ### K3s
 
@@ -78,13 +80,14 @@ EDGE_OPERATOR_VERSION=$(helm search repo edge_repo -o json | jq -r '.[] | select
 # Deploys the Operator
 # If necessary, change the Operator name from edge-k8s-operator to a name relevant for you
 # Pass --namespace and --create-namespace options to deploy in a specific namespace
-helm install edge-k8s-operator edge_repo/edge-operator --version ${EDGE_OPERATOR_VERSION} --set "imageCredentials.username=${EDGE_REPO_USERNAME}" --set "imageCredentials.password=${EDGE_REPO_PASSWORD}"
+helm install edge-k8s-operator edge_repo/edge-operator --version=${EDGE_OPERATOR_VERSION} --username=${EDGE_REPO_USERNAME} --password=${EDGE_REPO_PASSWORD}
 ```
 
 > **INFO**
 >
 > We recommend not using the Edge Custom Resource (CR) name as Kubernetes Operator's namespace, as it is used for deploying one of the Edge components.
 
+Use `kubectl get pods --all-namespaces` to check and ensure the status of the `edge-k8s-operator-controller-manager` pod is "Running" before continuing with the subsequent steps.
 
 ## Install Edge
 
