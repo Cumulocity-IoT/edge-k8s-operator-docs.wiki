@@ -101,6 +101,8 @@ Before deploying the Cumulocity IoT Edge, you must [Install Operator](#install-o
 
 For hosting microservices, the Cumulocity IoT Core Platform needs a Docker registry to store and deliver the microservice images to Kubernetes cluster. Hence, the Kubernetes cluster in which you plan to deploy the Edge needs to be configured to connect to this registry (even for the externally hosted Docker registry scenario).
 
+#### K3s
+
 Upon startup, K3s checks to see if a `registries.yaml` file exists at `/etc/rancher/k3s/` and instructs containerd to use any registries defined in the file. You need to create a `registries.yaml` file with the registry details, and it needs to be **created as root** on the node that uses the registry.
 
 For connecting to the registry installed by the Operator, you can use [registries.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/registry/registries.yaml). Replace `cumulocity-iot-edge` in the file with the Edge CR name you plan to deploy.
@@ -108,6 +110,14 @@ For connecting to the registry installed by the Operator, you can use [registrie
 > **INFO**
 >
 > In order for the registry changes to take effect, you need to restart K3s on each node.
+
+For more details, refer to [Private Registry Configuration](https://rancher.com/docs/k3s/latest/en/installation/private-registry/)
+
+#### K3d
+
+You can add registries by specifying them in a `registries.yaml` and referencing it at creation time: `k3d cluster create mycluster --registry-config "my-registries.yaml"`.
+
+For more details refer to [Using Image Registries](https://k3d.io/v5.2.1/usage/registries/)
 
 ### Domain Name System (DNS) setup
 
@@ -137,6 +147,10 @@ touch /etc/resolv.conf
 # Use the cluster IP of the CoreDNS or kube-dns service
 echo "nameserver <cluster IP address of CoreDNS or kube-dns service>" >> /etc/resolv.conf 
 ```
+
+> **INFO**
+>
+> Refer to [Advanced settings configuration in WSL](https://learn.microsoft.com/en-us/windows/wsl/wsl-config) for configuring DNS in Windows Subsystem for Linux (WSL2).
 
 ### Label Kubernetes node
 
