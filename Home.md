@@ -16,8 +16,6 @@
         * **[Domain Name System (DNS) setup](03-getting-started#domain-name-system-dns-setup)**
         * **[Create Kubernetes Manifest with Edge Custom Resource (CR)](03-getting-started#create-kubernetes-manifest-with-edge-custom-resource-cr)**
         * **[Deploy Edge](03-getting-started#deploy-edge)**
-        * **[Create Services](03-getting-started#create-services)**
-        * **[Create Ingress routes](03-getting-started#create-ingress-routes)**
         * **[Verify Edge deployment](03-getting-started#verify-edge-deployment)**
     * **[Accessing Edge](03-getting-started#accessing-edge)**
         * **[Configuring access through domain name](03-getting-started#configuring-access-through-domain-name)**

@@ -15,7 +15,7 @@ EDGE_REPO_USERNAME=<USERNAME>
 EDGE_REPO_PASSWORD=<PASSWORD>
 
 # Resolves the latest version of the Operator
-EDGE_OPERATOR_VERSION=$(helm search repo edge-repo -o json | jq -r '.[] | select(.name | contains("edge-operator")).version')
+EDGE_OPERATOR_VERSION=$(helm search repo edge_repo -l -o json | jq -r 'map(select(.name | contains("edge-operator")).version) | max')
 
 # Upgrades the Operator
 # Change the Operator name from edge-k8s-operator to a name you gave when you installed it
