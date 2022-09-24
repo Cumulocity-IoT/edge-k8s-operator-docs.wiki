@@ -75,7 +75,7 @@ EDGE_REPO_USERNAME=<USERNAME>
 EDGE_REPO_PASSWORD=<PASSWORD>
 
 # Resolves the latest version of the Operator
-EDGE_OPERATOR_VERSION=$(helm search repo edge_repo -o json | jq -r '.[] | select(.name | contains("edge-operator")).version')
+EDGE_OPERATOR_VERSION=$(helm search repo edge_repo -l -o json | jq -r 'map(select(.name | contains("edge-operator")).version) | max')
 
 # Deploys the Operator
 # If necessary, change the Operator name from edge-k8s-operator to a name relevant for you
@@ -91,7 +91,7 @@ Use `kubectl get pods --all-namespaces` to check and ensure the status of the `e
 
 ## Install Edge
 
-To use the Edge Kubernetes Operator to deploy Cumulocity IoT Edge, create an Edge Custom Resource (CR) file which describes the Edge deployment. Then use `kubectl` to apply that configuration file to your Kubernetes cluster.
+To use the Edge Kubernetes Operator to deploy Cumulocity IoT Edge, create a Kubernetes manifest file with an Edge Custom Resource (CR) which describes the Edge deployment. Then use `kubectl` to apply that configuration file to your Kubernetes cluster.
 
 ### Requirements
 
@@ -152,42 +152,18 @@ echo "nameserver <cluster IP address of CoreDNS or kube-dns service>" >> /etc/re
 >
 > Refer to [Advanced settings configuration in WSL](https://learn.microsoft.com/en-us/windows/wsl/wsl-config) for configuring DNS in Windows Subsystem for Linux (WSL2).
 
-### Label Kubernetes node
+### Create Kubernetes Manifest with Edge Custom Resource (CR)
 
-Cumulocity IoT Core deployment needs kubernetes node to be labelled correctly. The node needs to have the label `nodetype=core`
+You can use [Sample Cumulocity IoT Edge Manifest](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/cr/v1/cumulocity-iot-edge-manifest.yaml) file with the Edge Custom Resource (CR) definition, Secrets and Ingress necessary to deploy Cumulocity IoT Edge.
 
-Run this command to label the first node (in case your cluster has multiple nodes) returned by the 'get nodes' command.
+Updates needed to the sample manifest file, 
+* `sag-registry-credentials` secret to supply the Software AG Registry (registry.c8y.io) credentials to the Cumulocity IoT Edge Operator.
+  * Replace the `<EDGE_REPO_USERNAME>` and `<EDGE_REPO_PASSWORD>` with the repository credentials you received.
+* `license-secret` secret to supply the Edge license key to the Cumulocity IoT Edge Operator.
+  * Replace the `<EDGE-LICENSE-KEY>` with the license text you received.
+* To change the Edge Custom Resource name, replace the occurrences of `cumulocity-iot-edge` with the name you want to use.
 
-```bash
-# Labels the first node returned by the 'get nodes' command with nodetype=core
-kubectl label nodes $(kubectl get nodes -o=jsonpath='{.items[0].metadata.name}') nodetype=core
-```
-
-### Prepare namespace
-
-You need to create a namespace with Edge CR name and Kubernetes Secrets in that namespace necessary before deploying Edge.
-
-#### Create namespace
-
-Run this command after replacing `<EDGE-CR-NAME>` with Edge CR name, to create a Kubernetes namespace.
-
-```bash
-#
-# Create a Kubernetes namespace
-# Replace <EDGE-CR-NAME> with Edge CR name.
-#
-kubectl create namespace <EDGE-CR-NAME>
-```
-
-#### Create Secrets
-
-Create Secrets to securely supply the Edge repository credentials, license, admin user credentials and other details to the Edge Operator.
-
-Sample secret manifest files can be downloaded from [Secret manifest files](https://github.com/SoftwareAG/edge-k8s-operator-docs/tree/main/samples/secret)
-
-> **INFO**
-> 
-> The Operator fetches the secrets from the namespace with the name of the Edge CR. Create these secrets before deploying or updating the Edge.
+Refer to the [Edge Custom Resource Definition](04-edge-custom-resource-definition) for structure and configuration options available in the Edge Custom Resource (CR). 
 
 > **CAUTION**
 >
@@ -195,68 +171,7 @@ Sample secret manifest files can be downloaded from [Secret manifest files](http
 >
 > Follow the approach recommended by the Kubernetes distribution you are using to secure the secrets.
 
-* Secret for supplying the Software AG Registry (registry.c8y.io) credentials to the Cumulocity IoT Edge Operator.
-  The Operator explicitly searches for the secret named `sag-registry-credentials`, so you can't change its name. See [Software AG Registry Credentials Secret](04-edge-custom-resource-definition#software-ag-registry-credentials-secret) for details.
-
-* Secret for supplying the Edge license key to the Cumulocity IoT Edge Operator.
-  The name of this secret should be supplied to `spec.licenseSecretName` field of Edge CR. See [License Secret](04-edge-custom-resource-definition#license-secret) for details.
-
-* Secret for supplying the management/edge tenant's admin credentials to the Cumulocity IoT Edge Operator.
-  The name of this secret should be supplied to `spec.adminCredentialsSecretName` field of Edge CR. See [Admin Credentials Secret](04-edge-custom-resource-definition#admin-credentials-secret) for details.
-
-* Secret for supplying the TLS Key/Certificates to the Cumulocity IoT Edge Operator.This secret is optional. If not provided the Operator generates and assigns self-signed certificates.
-  The name of this secret should be supplied to `spec.tlsSecretName` field of Edge CR. See [TLS Secret](04-edge-custom-resource-definition#tls-secret) for details.
-
-* Secret for supplying credentials to connect to an externally hosted MongoDB server, to the Cumulocity IoT Edge Operator. This secret is optional. Only required if you want this Edge deployment to use an externally hosted MongoDB server.
-  The name of this secret should be supplied to `mongoDb.credentialsSecretName` field of Edge CR. See [MongoDB Credentials Secret](04-edge-custom-resource-definition#mongodb-credentials-secret) for details.
-
-* Secret for supplying credentials to connect to an externally hosted Docker Registry (used to store Cumulocity microservice images) to the Cumulocity IoT Edge Operator. This secret is optional. Only required if you want this Edge deployment to use an externally hosted Docker Registry.
-  The name of this secret should be supplied to `microservicesRegistry.credentialsSecretName` field of Edge CR. See [Microservices registry credentials secret](04-edge-custom-resource-definition#microservices-registry-credentials-secret) for details.
-
-* Secret for supplying server certificate of an externally hosted Docker Registry (used to store Cumulocity microservice images) to the Cumulocity IoT Edge Operator. This secret is optional. Only required if you want this Edge deployment to use an externally hosted Docker Registry.
-  The name of this secret should be supplied to `microservicesRegistry.tlsSecretName` field of Edge CR. See [Microservices Registry TLS secret](04-edge-custom-resource-definition#microservices-registry-tls-secret) for details.
-
-Create a manifest file with the required secrets and run this command passing the file you created.
-
-```bash
-#
-# Create Secrets to provide the Edge repository credentials, license, admin user credentials to the Edge Operator.
-# 
-kubectl apply -f <PATH-TO-FILE>/secrets.yaml
-```
-
-### Create Edge Custom Resource (CR)
-
-Refer to the [Edge Custom Resource Definition](04-edge-custom-resource-definition) for structure of the Edge custom resource (CR) YAML file you need to create. You can edit the CR file at any time to make changes and manage the Edge deployment.
-
-Find below a [Sample CR](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/cr/v1/cumulocity-iot-edge-cr.yaml).
-
-```
----
-#
-# This CR deploys Edge version 1014.0.0 named 'cumulocity-iot-edge', with the below details
-#  - myown.iot.com domain with self-signed tls certificates
-#  - Cumulocity IoT Core and related pods in 'cumulocity-iot-edge' namespace
-#  - MongoDB in the 'cumulocity-iot-edge-mongodb' namespace
-#  - Docker Registry in the 'cumulocity-iot-edge-microservices-registry' namespace
-#  - Logging components in the 'cumulocity-iot-edge-logging' namespace
-#  - Apama, Smart Rules, Device Simulator and OPCUA Management Server microservices in the 'cumulocity-iot-edge-microservices' namespace
-#  - Administration, Cockpit, Device Management and Apama Streaming Analytics applications
-#
-
-apiVersion: edge.cumulocity.com/v1
-kind: Edge
-metadata:
-  name: cumulocity-iot-edge
-spec:
-  version: 1014.0.0
-  licenseSecretName: license-secret
-  company: IoT Company
-  domain: myown.iot.com
-  adminCredentialsSecretName: admin-credentials-secret
-```
-
-This CR deploys Edge version 1014.0.0 named **"cumulocity-iot-edge"**, with the below details
+The CR defined in the sample manifest file deploys Edge version 1014.0.0 named **"cumulocity-iot-edge"**, with the below details
 * myown.iot.com domain with self-signed tls certificates
 * Cumulocity IoT Core and related pods in `cumulocity-iot-edge` namespace
 * MongoDB in the `cumulocity-iot-edge-mongodb` namespace
@@ -267,38 +182,14 @@ This CR deploys Edge version 1014.0.0 named **"cumulocity-iot-edge"**, with the 
 
 ### Deploy Edge
 
-Use the custom resource YAML file you created to deploy Edge.
+Use the manifest file you updated to deploy Edge.
 
-For example, you can deploy [cumulocity-iot-edge-cr.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/cr/v1/cumulocity-iot-edge-cr.yaml) file with
-
-```bash
-kubectl apply -f cumulocity-iot-edge-cr.yaml
-```
-
-### Create Services 
-
-Kubernetes Service is an abstract way to expose an application running on a set of Pods as a network service. In the case of Edge, the Cumulocity Core pods need to be exposed as services for you to access the Platform over HTTP and MQTT.
-
-Sample Service definitions are available in [Service definitions](https://github.com/SoftwareAG/edge-k8s-operator-docs/tree/main/samples/service)
-
-For example, you can create services in [cumulocity-iot-edge-service-http.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/service/cumulocity-iot-edge-service-http.yaml) and [cumulocity-iot-edge-service-mqtt.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/service/cumulocity-iot-edge-service-mqtt.yaml) files with
+For example, you can deploy [Sample Cumulocity IoT Edge Manifest](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/cr/v1/cumulocity-iot-edge-manifest.yaml) file with,
 
 ```bash
-kubectl apply -f cumulocity-iot-edge-service-http.yaml
-kubectl apply -f cumulocity-iot-edge-service-mqtt.yaml
+kubectl apply -f cumulocity-iot-edge-manifest.yaml
 ```
-
-### Create Ingress routes
-
-Kubernetes Ingress is an API object that manages external access to the services in a cluster, typically HTTP. In the case of Edge, you need to create an Ingress object for the `http-service` you created in the previous step.
-
-You must have an Ingress controller to satisfy an Ingress. Only creating an Ingress resource has no effect. K3s and K3d installations by default deploy [Traefik](https://doc.traefik.io/traefik/providers/kubernetes-ingress/) ingress controller is deployed by default when starting the server in K3s and K3d installations. 
-
-For example, you can create Ingress in [cumulocity-iot-edge-ingress-traefik.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/ingress/cumulocity-iot-edge-ingress-traefik.yaml), a sample Ingress definition for Edge using Traefik with,
-
-```bash
-kubectl apply -f cumulocity-iot-edge-ingress-traefik.yaml
-```
+You can edit the manifest file anytime and `kubectl apply` to manage the Edge deployment.
 
 ### Verify Edge deployment
 
@@ -306,46 +197,50 @@ Use `kubectl get pods --all-namespaces` to check the pods to confirm the status.
 
 **Sample output:**
 ```
-NAMESPACE                                   NAME                                                              READY   STATUS      RESTARTS      AGE
-kube-system                                 helm-install-traefik-crd-p2h5r                                    0/1     Completed   0             48m
-kube-system                                 helm-install-traefik-xsfd2                                        0/1     Completed   1             48m
-kube-system                                 svclb-traefik-c459eb22-9n62v                                      2/2     Running     2 (44m ago)   48m
-kube-system                                 local-path-provisioner-7b7dc8d6f5-f5bx9                           1/1     Running     2 (43m ago)   48m
-kube-system                                 coredns-b96499967-2jftr                                           1/1     Running     1 (44m ago)   48m
-edge-k8s-operator-system                    edge-k8s-operator-controller-manager-6bcb6bd68d-fcrw9             2/2     Running     2 (31m ago)   42m
-kube-system                                 traefik-7cd4fcff68-wx2hq                                          1/1     Running     1 (44m ago)   48m
-kube-system                                 metrics-server-668d979685-znzsl                                   1/1     Running     2 (43m ago)   48m
-cumulocity-iot-edge-logging                 logging-operator-6b5fcd96c8-fg8kr                                 1/1     Running     0             28m
-cumulocity-iot-edge-logging                 eventtailer-event-tailer-0                                        1/1     Running     0             28m
-cumulocity-iot-edge-logging                 logging-fluentd-configcheck-2d952d7b                              0/1     Completed   0             28m
-cumulocity-iot-edge-logging                 logging-fluentbit-95hjf                                           1/1     Running     0             28m
-cumulocity-iot-edge-logging                 logging-fluentd-0                                                 2/2     Running     0             28m
-cumulocity-iot-edge-mongodb                 edge-mongodb-sharded-configsvr-0                                  1/1     Running     0             28m
-cumulocity-iot-edge-mongodb                 edge-mongodb-sharded-mongos-544b887465-srttl                      1/1     Running     0             28m
-cumulocity-iot-edge-microservices-registry  internal-registry-6759dd6644-sm5bz                                1/1     Running     0             27m
-cumulocity-iot-edge-mongodb                 edge-mongodb-sharded-shard0-data-0                                1/1     Running     0             28m
-cumulocity-iot-edge                         c8ycore-sts-0                                                     3/3     Running     0             27m
-cumulocity-iot-edge-microservices           smartrule-scope-management-deployment-5b794f9864-xzbkz            1/1     Running     0             22m
-cumulocity-iot-edge-microservices           device-simulator-scope-management-deployment-65545fccb8-kcwz8     1/1     Running     0             18m
-cumulocity-iot-edge-microservices           apama-ctrl-scope-edge-deployment-6778648fb4-vddhl                 1/1     Running     0             12m
-kube-system                                 svclb-cumulocity-iot-edge-mqtt-d7d0acf8-wlcm6                     2/2     Running     0             10m
-cumulocity-iot-edge-microservices           ssl-management-server-scope-management-deployment-7dbdb979zr8dq   1/1     Running     0             12m
+NAMESPACE                                    NAME                                                              READY   STATUS      RESTARTS   AGE
+kube-system                                  local-path-provisioner-7b7dc8d6f5-86x4p                           1/1     Running     0          16h
+kube-system                                  helm-install-traefik-crd-d962m                                    0/1     Completed   0          16h
+kube-system                                  helm-install-traefik-jrxgx                                        0/1     Completed   1          16h
+kube-system                                  svclb-traefik-00cea91a-chwf9                                      2/2     Running     0          16h
+kube-system                                  traefik-7cd4fcff68-6k2zg                                          1/1     Running     0          16h
+kube-system                                  coredns-b96499967-w8zkk                                           1/1     Running     0          16h
+kube-system                                  metrics-server-668d979685-l9bmx                                   1/1     Running     0          16h
+edge-k8s-operator-system                     edge-k8s-operator-controller-manager-749fc495fd-md57k             2/2     Running     0          35m
+cumulocity-iot-edge-logging                  logging-operator-6b5fcd96c8-kx7z4                                 1/1     Running     0          25m
+cumulocity-iot-edge-logging                  eventtailer-event-tailer-0                                        1/1     Running     0          25m
+cumulocity-iot-edge-logging                  logging-fluentd-configcheck-4bdeec00                              0/1     Completed   0          25m
+cumulocity-iot-edge-logging                  logging-fluentd-0                                                 2/2     Running     0          25m
+cumulocity-iot-edge-logging                  logging-fluentbit-6wj4g                                           1/1     Running     0          25m
+cumulocity-iot-edge-mongodb                  edge-mongodb-sharded-configsvr-0                                  1/1     Running     0          25m
+cumulocity-iot-edge-mongodb                  edge-mongodb-sharded-mongos-5c958dd955-skzrr                      1/1     Running     0          25m
+kube-system                                  svclb-cumulocity-iot-edge-service-mqtt-42efe561-tjr2h             2/2     Running     0          24m
+cumulocity-iot-edge-mongodb                  edge-mongodb-sharded-shard0-data-0                                1/1     Running     0          25m
+cumulocity-iot-edge-microservices-registry   internal-registry-7f6d784d44-8rt5l                                1/1     Running     0          24m
+cumulocity-iot-edge                          c8ycore-sts-0                                                     3/3     Running     0          24m
+cumulocity-iot-edge-microservices            smartrule-scope-management-deployment-66c9c6589f-8f8fv            1/1     Running     0          19m
+cumulocity-iot-edge-microservices            device-simulator-scope-management-deployment-6797b7fd7d-sdnkc     1/1     Running     0          15m
+cumulocity-iot-edge-microservices            apama-ctrl-scope-edge-deployment-7dbd8dfbd9-r7nqx                 1/1     Running     0          11m
+cumulocity-iot-edge-microservices            ssl-management-server-scope-management-deployment-67c95c8cskphj   1/1     Running     0          11m
 ```
 
 ## Accessing Edge
 
-To connect to Edge, you need to find the IP address on which Ingress is running. Use `kubectl get ingress --all-namespaces` to list all Ingress controllers running in the cluster. You can connect to the Edge on the IP address of the Ingress you deployed in the [Create Ingress routes](#create-ingress-routes) step.
+Kubernetes Ingress is an API object that manages external access to the services in a cluster, typically HTTP. You must have an Ingress controller to satisfy an Ingress. Only creating an Ingress resource has no effect. K3s and K3d installations by default deploy [Traefik](https://doc.traefik.io/traefik/providers/kubernetes-ingress/) ingress controller.
 
-Below is the sample output of the get ingress command.
+To connect to Edge, you need to find the IP address on which Ingress is reachable. Use `kubectl get service traefik -n kube-system` to find the external IP address of the traefik service. 
+
+Below is the sample output of the `kubectl get service` command.
 
 ```
-NAMESPACE             NAME                          CLASS    HOSTS   ADDRESS              PORTS   AGE
-cumulocity-iot-edge   cumulocity-iot-edge-ingress   <none>   *       X.X.X.X **REDACTED   80      16s
+NAME      TYPE           CLUSTER-IP           EXTERNAL-IP             PORT(S)                      AGE
+traefik   LoadBalancer   X.X.X.X **REDACTED   X.X.X.X **REDACTED      80:31640/TCP,443:30351/TCP   16h
 ```
+
+You can connect to the Edge on this EXTERNAL-IP address.
 
 ### Configuring access through domain name
 
-The Cumulocity IoT Edge is accessible using the domain name configured as part of the deployment in the Edge CR. In the [Sample CR](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/cr/v1/cumulocity-iot-edge-cr.yaml), we used `myown.iot.com`.
+The Cumulocity IoT Edge is accessible using the domain name configured as part of the deployment in the Edge CR. In the [Sample Cumulocity IoT Edge Manifest](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/cr/v1/cumulocity-iot-edge-manifest.yaml), we used `myown.iot.com`.
 
 There are two ways to configure the accessibility with the domain names
 
@@ -360,7 +255,7 @@ There are two ways to configure the accessibility with the domain names
 
 Enter the URL `https://myown.iot.com` in the browser.
 
-The Edge login screen appears. Log in with your credentials provided during the installation in [admin-credentials-secret.yaml](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/secret/admin-credentials-secret.yaml).
+The Edge login screen appears. Log in with your credentials provided during the installation in the `admin-credentials-secret` of the [Sample Cumulocity IoT Edge Manifest](https://raw.githubusercontent.com/SoftwareAG/edge-k8s-operator-docs/main/samples/cr/v1/cumulocity-iot-edge-manifest.yaml).
 
 > **INFO**
 > 

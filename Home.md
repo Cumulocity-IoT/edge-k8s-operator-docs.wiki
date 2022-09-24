@@ -14,11 +14,7 @@
         * **[Requirements](03-getting-started#requirements)**
         * **[Configure Kubernetes with private registry](03-getting-started#configure-kubernetes-with-private-registry)**
         * **[Domain Name System (DNS) setup](03-getting-started#domain-name-system-dns-setup)**
-        * **[Label Kubernetes node](03-getting-started#label-kubernetes-node)**
-        * **[Prepare namespace](03-getting-started#prepare-namespace)**
-            * **[Create namespace](03-getting-started#create-namespace)**
-            * **[Create Secrets](03-getting-started#create-secrets)**
-        * **[Create Edge Custom Resource (CR)](03-getting-started#create-edge-custom-resource-cr)**
+        * **[Create Kubernetes Manifest with Edge Custom Resource (CR)](03-getting-started#create-kubernetes-manifest-with-edge-custom-resource-cr)**
         * **[Deploy Edge](03-getting-started#deploy-edge)**
         * **[Create Services](03-getting-started#create-services)**
         * **[Create Ingress routes](03-getting-started#create-ingress-routes)**

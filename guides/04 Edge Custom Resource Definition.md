@@ -42,7 +42,7 @@ This secret should contain the fields described in the table below.
 
 Field | Required | Type | Default | Description
 ----- | -------- | ---- | ------- | -----------
-licence | Yes | String |  | Edge license key.
+licence | Yes | String |  | Edge license key you received.
 
 ## TLS Secret
 
