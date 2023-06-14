@@ -37,7 +37,7 @@ A Helm chart is available for installing the Edge Kubernetes Operator. To begin,
 
 ### Requirements
 
-For installing the Operator, you need a license key and credentials to access the Cumulocity IoT Edge repository. Please contact Nick Ponomar (email: Nick.Ponomar@softwareag.com), Edge Product Manager, to get the necessary details.
+For installing the Operator, you need a license key and credentials to access the Cumulocity IoT Edge repository. Please contact Nick Ponomar [Nick.Ponomar@softwareag.com](mailto:Nick.Ponomar@softwareag.com), Edge Product Manager, to get the necessary details.
 
 ### Get Helm Charts
 
